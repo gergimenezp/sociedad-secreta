@@ -26,6 +26,20 @@
     });
   }
 
+  // Header transparente en top, sólido al hacer scroll
+  var header = document.querySelector('.header');
+  if (header) {
+    var updateHeaderOnScroll = function () {
+      if (window.scrollY > 10) {
+        header.classList.add('header--scrolled');
+      } else {
+        header.classList.remove('header--scrolled');
+      }
+    };
+    window.addEventListener('scroll', updateHeaderOnScroll);
+    updateHeaderOnScroll();
+  }
+
   // Formulario: sin backend, solo prevención de envío por defecto (opcional)
   var form = document.getElementById('contact-form');
   if (form) {
